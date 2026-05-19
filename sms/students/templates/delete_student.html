@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Student</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#f1f5f9;
+            min-height:100vh;
+            display:flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:270px;
+            background:#0f172a;
+            color:white;
+            height:100vh;
+            position:fixed;
+            padding:30px 20px;
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .logo h2{
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .menu{
+            list-style:none;
+        }
+
+        .menu li{
+            margin-bottom:15px;
+        }
+
+        .menu li a{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            text-decoration:none;
+            color:white;
+            padding:15px;
+            border-radius:12px;
+            transition:0.3s;
+            font-size:15px;
+            font-weight:500;
+        }
+
+        .menu li a:hover{
+            background:#1e293b;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content{
+            margin-left:270px;
+            width:100%;
+            padding:40px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        .topbar h1{
+            font-size:34px;
+            color:#0f172a;
+        }
+
+        .profile-box{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            background:white;
+            padding:10px 20px;
+            border-radius:14px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .profile-box img{
+            width:50px;
+            height:50px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        .profile-info h4{
+            color:#0f172a;
+            font-size:16px;
+        }
+
+        .profile-info p{
+            color:#64748b;
+            font-size:13px;
+        }
+
+        /* DELETE CARD */
+
+        .delete-card{
+            background:white;
+            max-width:700px;
+            margin:auto;
+            padding:50px;
+            border-radius:24px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.05);
+            text-align:center;
+        }
+
+        .delete-icon{
+            width:100px;
+            height:100px;
+            background:#fee2e2;
+            color:#dc2626;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin:auto;
+            margin-bottom:25px;
+            font-size:40px;
+        }
+
+        .delete-card h2{
+            font-size:32px;
+            color:#0f172a;
+            margin-bottom:15px;
+        }
+
+        .delete-card p{
+            color:#64748b;
+            line-height:1.8;
+            margin-bottom:35px;
+            font-size:16px;
+        }
+
+        .student-box{
+            background:#f8fafc;
+            padding:25px;
+            border-radius:18px;
+            margin-bottom:35px;
+            text-align:left;
+        }
+
+        .student-info{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .info-item h4{
+            color:#334155;
+            margin-bottom:8px;
+            font-size:14px;
+        }
+
+        .info-item p{
+            color:#0f172a;
+            font-size:16px;
+            font-weight:600;
+            margin:0;
+        }
+
+        /* BUTTONS */
+
+        .button-group{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:15px 35px;
+            border:none;
+            border-radius:14px;
+            cursor:pointer;
+            font-size:15px;
+            font-weight:600;
+            transition:0.3s;
+            text-decoration:none;
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .btn-delete{
+            background:#dc2626;
+            color:white;
+        }
+
+        .btn-delete:hover{
+            background:#b91c1c;
+        }
+
+        .btn-cancel{
+            background:#e2e8f0;
+            color:#0f172a;
+        }
+
+        .btn-cancel:hover{
+            background:#cbd5e1;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            .sidebar{
+                width:90px;
+            }
+
+            .logo h2{
+                display:none;
+            }
+
+            .menu li a span{
+                display:none;
+            }
+
+            .main-content{
+                margin-left:90px;
+            }
+
+            .student-info{
+                grid-template-columns:1fr;
+            }
+
+            .delete-card{
+                padding:30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>SMS Admin</h2>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Results</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-book"></i>
+                <span>Notes</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <h1>Delete Student</h1>
+
+        <div class="profile-box">
+
+            {% if user.profile_pic %}
+                <img src="{{ user.profile_pic.url }}" alt="">
+            {% else %}
+                <img src="https://via.placeholder.com/50">
+            {% endif %}
+
+            <div class="profile-info">
+                <h4>{{ user.username }}</h4>
+                <p>{{ user.role }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DELETE CARD -->
+
+    <div class="delete-card">
+
+        <div class="delete-icon">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+
+        <h2>Delete Student</h2>
+
+        <p>
+            Are you sure you want to permanently delete
+            this student record? This action cannot be undone.
+        </p>
+
+        <!-- STUDENT DETAILS -->
+
+        <div class="student-box">
+
+            <div class="student-info">
+
+                <div class="info-item">
+                    <h4>Student Name</h4>
+                    <p>{{ student.full_name }}</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Roll Number</h4>
+                    <p>{{ student.roll_number }}</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Email</h4>
+                    <p>{{ student.email }}</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Class</h4>
+                    <p>{{ student.class_name }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DELETE FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="button-group">
+
+                <button type="submit"
+                class="btn btn-delete">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete Student
+
+                </button>
+
+                <a href="{% url 'student_list' %}"
+                class="btn btn-cancel">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

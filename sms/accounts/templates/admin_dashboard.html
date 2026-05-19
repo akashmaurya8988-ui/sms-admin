@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            display:flex;
+            background:#f1f5f9;
+        }
+
+        .sidebar{
+            width:260px;
+            height:100vh;
+            background:#0f172a;
+            color:white;
+            padding:30px;
+            position:fixed;
+        }
+
+        .sidebar h2{
+            margin-bottom:40px;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar ul li{
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:10px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .sidebar ul li:hover{
+            background:#1e293b;
+        }
+
+        .main-content{
+            margin-left:260px;
+            width:100%;
+            padding:40px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3{
+            color:#64748b;
+            margin-bottom:10px;
+        }
+
+        .card p{
+            font-size:32px;
+            font-weight:700;
+            color:#0f172a;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h2>SMS Admin</h2>
+
+    <ul>
+        <li>Dashboard</li>
+        <li>Students</li>
+        <li>Teachers</li>
+        <li>Attendance</li>
+        <li>Results</li>
+        <li>Notices</li>
+        <li>Notes</li>
+        <li>Fees</li>
+        <li>
+            <a href="{% url 'logout' %}" style="color:white;text-decoration:none;">
+                Logout
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Admin Dashboard</h1>
+
+    <br><br>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Teachers</h3>
+            <p>{{ total_teachers }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

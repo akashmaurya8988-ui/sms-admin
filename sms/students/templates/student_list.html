@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Student List</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#f1f5f9;
+            min-height:100vh;
+            display:flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:270px;
+            background:#0f172a;
+            color:white;
+            height:100vh;
+            position:fixed;
+            padding:30px 20px;
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .logo h2{
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .menu{
+            list-style:none;
+        }
+
+        .menu li{
+            margin-bottom:15px;
+        }
+
+        .menu li a{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            text-decoration:none;
+            color:white;
+            padding:15px;
+            border-radius:12px;
+            transition:0.3s;
+            font-size:15px;
+            font-weight:500;
+        }
+
+        .menu li a:hover{
+            background:#1e293b;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content{
+            margin-left:270px;
+            width:100%;
+            padding:40px;
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:35px;
+        }
+
+        .topbar h1{
+            font-size:34px;
+            color:#0f172a;
+        }
+
+        .top-actions{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .search-box{
+            position:relative;
+        }
+
+        .search-box input{
+            padding:14px 20px 14px 45px;
+            border:none;
+            outline:none;
+            border-radius:14px;
+            width:280px;
+            background:white;
+            box-shadow:0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .search-box i{
+            position:absolute;
+            top:50%;
+            left:15px;
+            transform:translateY(-50%);
+            color:#94a3b8;
+        }
+
+        .add-btn{
+            background:#2563eb;
+            color:white;
+            padding:14px 22px;
+            border-radius:14px;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .add-btn:hover{
+            background:#1d4ed8;
+        }
+
+        /* TABLE CARD */
+
+        .table-card{
+            background:white;
+            padding:30px;
+            border-radius:24px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.05);
+            overflow-x:auto;
+        }
+
+        .table-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+        }
+
+        .table-header h2{
+            color:#0f172a;
+        }
+
+        .student-count{
+            background:#dbeafe;
+            color:#1d4ed8;
+            padding:8px 16px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        /* TABLE */
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#f8fafc;
+            padding:18px;
+            text-align:left;
+            color:#334155;
+            font-size:14px;
+        }
+
+        table td{
+            padding:18px;
+            border-bottom:1px solid #e2e8f0;
+            color:#475569;
+            font-size:15px;
+        }
+
+        table tr:hover{
+            background:#f8fafc;
+        }
+
+        .student-info{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+
+        .student-info img{
+            width:45px;
+            height:45px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        .student-name{
+            font-weight:600;
+            color:#0f172a;
+        }
+
+        /* BADGE */
+
+        .badge{
+            padding:8px 14px;
+            border-radius:20px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        .male{
+            background:#dbeafe;
+            color:#1d4ed8;
+        }
+
+        .female{
+            background:#fce7f3;
+            color:#be185d;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons{
+            display:flex;
+            gap:12px;
+        }
+
+        .action-btn{
+            width:40px;
+            height:40px;
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .edit-btn{
+            background:#dcfce7;
+            color:#16a34a;
+        }
+
+        .edit-btn:hover{
+            background:#16a34a;
+            color:white;
+        }
+
+        .delete-btn{
+            background:#fee2e2;
+            color:#dc2626;
+        }
+
+        .delete-btn:hover{
+            background:#dc2626;
+            color:white;
+        }
+
+        /* EMPTY */
+
+        .empty-data{
+            text-align:center;
+            padding:60px 20px;
+            color:#94a3b8;
+        }
+
+        .empty-data i{
+            font-size:70px;
+            margin-bottom:20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            .sidebar{
+                width:90px;
+            }
+
+            .logo h2{
+                display:none;
+            }
+
+            .menu li a span{
+                display:none;
+            }
+
+            .main-content{
+                margin-left:90px;
+            }
+
+            .topbar{
+                flex-direction:column;
+                align-items:flex-start;
+                gap:20px;
+            }
+
+            .top-actions{
+                width:100%;
+                flex-direction:column;
+            }
+
+            .search-box input{
+                width:100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>SMS Admin</h2>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Results</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-book"></i>
+                <span>Notes</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <h1>Student List</h1>
+
+        <div class="top-actions">
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                placeholder="Search students...">
+
+            </div>
+
+            <!-- ADD BUTTON -->
+
+            <a href="{% url 'add_student' %}"
+            class="add-btn">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Add Student
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h2>All Students</h2>
+
+            <div class="student-count">
+                Total Students :
+                {{ students|length }}
+            </div>
+
+        </div>
+
+        {% if students %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Roll No</th>
+
+                    <th>Class</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>Gender</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <!-- STUDENT -->
+
+                    <td>
+
+                        <div class="student-info">
+
+                            {% if student.profile_pic %}
+
+                                <img src="{{ student.profile_pic.url }}">
+
+                            {% else %}
+
+                                <img src="https://via.placeholder.com/45">
+
+                            {% endif %}
+
+                            <div>
+
+                                <div class="student-name">
+                                    {{ student.full_name }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <!-- ROLL -->
+
+                    <td>
+                        {{ student.roll_number }}
+                    </td>
+
+                    <!-- CLASS -->
+
+                    <td>
+                        {{ student.class_name }}
+                    </td>
+
+                    <!-- EMAIL -->
+
+                    <td>
+                        {{ student.email }}
+                    </td>
+
+                    <!-- PHONE -->
+
+                    <td>
+                        {{ student.phone }}
+                    </td>
+
+                    <!-- GENDER -->
+
+                    <td>
+
+                        {% if student.gender == 'Male' %}
+
+                            <span class="badge male">
+                                Male
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge female">
+                                Female
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <!-- UPDATE -->
+
+                            <a href="{% url 'update_student' student.id %}"
+                            class="action-btn edit-btn">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </a>
+
+                            <!-- DELETE -->
+
+                            <a href="{% url 'delete_student' student.id %}"
+                            class="action-btn delete-btn">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <!-- EMPTY -->
+
+        <div class="empty-data">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            <h2>No Students Found</h2>
+
+            <p>
+                Add students to display here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

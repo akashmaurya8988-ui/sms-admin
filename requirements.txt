@@ -2,6 +2,7 @@ attr==0.3.2
 colorama==0.4.6
 ConfigParser==7.2.0
 cryptography==48.0.0
+Django==6.0.4
 docutils==0.22.4
 filelock==3.29.0
 Flask
