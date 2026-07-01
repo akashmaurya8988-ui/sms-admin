@@ -1,38 +1,228 @@
-{% extends 'base.html' %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
 
-<div class="card">
-    <div class="title">Add Student</div>
+<head>
 
-    <form method="POST" action="/add_student" class="form" enctype="multipart/form-data">
-    <input type="text" name="name" placeholder="Full Name" required>
-    <input type="email" name="email" placeholder="Email Address">
-    <input type="text" name="course" placeholder="Course">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <input type="file" name="image" required>
+<title>Student Profile</title>
 
-    <button type="submit">Add Student</button>
-</form>
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:#f2f4f8;
+
+display:flex;
+
+justify-content:center;
+
+padding:40px;
+
+}
+
+.profile-card{
+
+width:100%;
+max-width:700px;
+
+background:white;
+
+border-radius:15px;
+
+padding:30px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.profile-header{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+.profile-header img{
+
+width:150px;
+height:150px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:5px solid #2563eb;
+
+}
+
+.profile-header h2{
+
+margin-top:15px;
+
+color:#333;
+
+}
+
+.info{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+
+}
+
+.item{
+
+background:#f8fafc;
+
+padding:15px;
+
+border-radius:10px;
+
+}
+
+.item h4{
+
+color:#2563eb;
+
+margin-bottom:8px;
+
+}
+
+.edit-btn{
+
+margin-top:30px;
+
+display:block;
+
+text-align:center;
+
+background:#2563eb;
+
+padding:15px;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:10px;
+
+}
+
+.edit-btn:hover{
+
+background:#1d4ed8;
+
+}
+
+@media(max-width:768px){
+
+.info{
+
+grid-template-columns:1fr;
+
+}
+
+.profile-header img{
+
+width:120px;
+
+height:120px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile-card">
+
+<div class="profile-header">
+
+<img src="{{ url_for('static', filename='uploads/' + student.image) }}" alt="Profile">
+
+<h2>{{ student.name }}</h2>
+
+<p>{{ student.course }}</p>
+
 </div>
 
-<div class="card">
-    <div class="title">👨‍🎓 Student List</div>
+<div class="info">
 
-    <table>
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Course</th>
-        </tr>
+<div class="item">
 
-        {% for s in students %}
-        <tr>
-            <td>{{ s.name }}</td>
-            <td>{{ s.email }}</td>
-            <td>{{ s.course }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+<h4>Student ID</h4>
+
+<p>{{ student.id }}</p>
+
 </div>
 
-{% endblock %}
+<div class="item">
+
+<h4>Email</h4>
+
+<p>{{ student.email }}</p>
+
+</div>
+
+<div class="item">
+
+<h4>Phone</h4>
+
+<p>{{ student.phone }}</p>
+
+</div>
+
+<div class="item">
+
+<h4>Date of Birth</h4>
+
+<p>{{ student.dob }}</p>
+
+</div>
+
+<div class="item">
+
+<h4>Address</h4>
+
+<p>{{ student.address }}</p>
+
+</div>
+
+<div class="item">
+
+<h4>Course</h4>
+
+<p>{{ student.course }}</p>
+
+</div>
+
+</div>
+
+<a href="/update_student/{{ student.id }}" class="edit-btn">
+
+Edit Profile
+
+</a>
+
+</div>
+
+</body>
+
+</html>

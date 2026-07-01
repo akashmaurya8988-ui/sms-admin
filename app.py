@@ -2,6 +2,8 @@ from flask import Flask, render_template, request, redirect
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user
 import os
+from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import check_password_hash
 
 # ---------------- APP SETUP ---------------- #
 
@@ -19,17 +21,22 @@ login_manager.login_view = 'login'
 
 # ---------------- MODELS ---------------- #
 
+from werkzeug.security import generate_password_hash, check_password_hash
+
 class Admin(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(50))
-    password = db.Column(db.String(50))
 
+    email = db.Column(
+        db.String(120),
+        unique=True,
+        nullable=False
+    )
+
+    password = db.Column(
+        db.String(255),
+        nullable=False
+    )
 # ✅ ONLY ONE Student model
-class Student(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100))
-    email = db.Column(db.String(100))
-    course = db.Column(db.String(100))
 
 class Attendance(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -64,26 +71,58 @@ class Assignment(db.Model):
     subject = db.Column(db.String(100))
     due_date = db.Column(db.String(20))
 
+
 # ---------------- LOGIN ---------------- #
 
 @login_manager.user_loader
 def load_user(user_id):
     return Admin.query.get(int(user_id))
 
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        user = Admin.query.filter_by(
-            username=request.form['username'],
-            password=request.form['password']
-        ).first()
+        email = request.form.get('email')
+        password = request.form.get('password')
 
-        if user:
+        user = Admin.query.filter_by(email=email).first()
+
+        if user and check_password_hash(user.password, password):
             login_user(user)
             return redirect('/')
-        return "Invalid Credentials"
+
+        return "Invalid Email or Password"
 
     return render_template('login.html')
+
+#-------------------signup------#
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+
+    if request.method == 'POST':
+
+        email = request.form['email']
+        password = request.form['password']
+
+        # Check if email already exists
+        existing = Admin.query.filter_by(email=email).first()
+
+        if existing:
+            return "Email already registered."
+
+        hashed_password = generate_password_hash(password)
+
+        admin = Admin(
+            email=email,
+            password=hashed_password
+        )
+
+        db.session.add(admin)
+        db.session.commit()
+
+        return redirect('/login')
+
+    return render_template('signup.html')
 
 @app.route('/logout')
 @login_required
@@ -254,6 +293,19 @@ def delete_assignment(id):
     db.session.delete(a)
     db.session.commit()
     return redirect('/assignments')
+#-----profile----#
+
+@app.route("/profile/<int:id>")
+@login_required
+def profile(id):
+
+    student = Student.query.get_or_404(id)
+
+    return render_template(
+        "profile.html",
+        student=student
+    )
+    
 
 # ---------------- MAIN ---------------- #
 
@@ -261,8 +313,12 @@ if __name__ == "__main__":
     with app.app_context():
         db.create_all()
 
-        if not Admin.query.filter_by(username="admin").first():
-            db.session.add(Admin(username="admin", password="admin123"))
+        if not Admin.query.filter_by(email="your_email@gmail.com").first():
+            admin = Admin(
+                email="your_email@gmail.com",
+                password=generate_password_hash("YourPassword123")
+            )
+            db.session.add(admin)
             db.session.commit()
 
     app.run(debug=True)
